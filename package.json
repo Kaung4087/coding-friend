@@ -1,0 +1,32 @@
+{
+  "name": "coding-friend",
+  "displayName": "Coding Friend",
+  "version": "0.1.0",
+  "description": "A quiet VS Code coding companion that speaks when errors happen.",
+  "main": "./out/extension.js",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codingFriend.toggleMute",
+        "title": "Coding Friend: Toggle Mute"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.150.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
