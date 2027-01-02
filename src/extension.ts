@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { ErrorGatekeeper } from './gatekeeper';
 
 export function activate(context: vscode.ExtensionContext) {
   const output = vscode.window.createOutputChannel('Coding Friend');
@@ -8,6 +9,8 @@ export function activate(context: vscode.ExtensionContext) {
     muted = !muted;
     vscode.window.showInformationMessage(`Coding Friend ${muted ? 'muted' : 'active'}.`);
   });
+  
+  const gatekeeper = new ErrorGatekeeper({ cooldownMs: 5000 });
 
   const onSave = vscode.workspace.onDidSaveTextDocument((doc) => {
     if (muted) return;
@@ -15,7 +18,9 @@ export function activate(context: vscode.ExtensionContext) {
       .getDiagnostics(doc.uri)
       .filter((d) => d.severity === vscode.DiagnosticSeverity.Error);
 
-    for (const err of errors) {
+    const freshErrors = gatekeeper.filterNewErrors(doc.uri, errors);
+
+    for (const err of freshErrors) {
       output.appendLine(`[Line ${err.range.start.line + 1}] ${err.message}`);
     }
   });
